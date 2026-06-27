@@ -1,16 +1,66 @@
-# React + Vite
+# Weather Lookup App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A weather search app built with React and Vite. Search any city to get live current weather conditions using two chained API calls — no API key required.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Autocomplete search** — live city suggestions as you type (debounced, with AbortController to prevent race conditions)
+- **Multiple match handling** — if a city name exists in several countries, pick the right one
+- **Current weather display** — temperature, wind speed, humidity, and reading time
+- **Loading & error states** — distinct indicators for each step of the fetch flow
+- **Accessible** — ARIA combobox pattern, keyboard navigation (↑ ↓ Enter Escape), visible label
+- **Responsive** — works on mobile and desktop
 
-## React Compiler
+## APIs Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| API | Purpose |
+|-----|---------|
+| [Open-Meteo Geocoding](https://geocoding-api.open-meteo.com) | Convert city name → latitude/longitude |
+| [Open-Meteo Weather](https://api.open-meteo.com) | Fetch current weather from coordinates |
 
-## Expanding the Oxlint configuration
+No authentication or API key needed.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Project Structure
+
+```
+src/
+├── App.jsx                      # State machine + API calls
+├── App.css
+├── index.css
+└── components/
+    ├── SearchForm.jsx            # Input with live autocomplete dropdown
+    ├── SearchForm.css
+    ├── LocationResults.jsx       # Clickable list when multiple cities match
+    ├── LocationResults.css
+    ├── WeatherDisplay.jsx        # Weather card (temp, wind, humidity)
+    └── WeatherDisplay.css
+```
+
+## State Machine
+
+```
+idle → searching → results_found → loading_weather → weather_shown
+                 → no_results
+      → search_error
+```
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+App runs at http://localhost:5173
+
+```bash
+npm run build    # Production build
+npm run preview  # Preview production build
+npm run lint     # Run linter
+```
+
+## Tech Stack
+
+- [React 19](https://react.dev/)
+- [Vite](https://vite.dev/)
+- [Open-Meteo API](https://open-meteo.com/) — free, no auth required
